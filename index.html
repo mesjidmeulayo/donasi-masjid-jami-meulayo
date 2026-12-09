@@ -1,458 +1,278 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Donasi Masjid Jami Meulayo</title>
-    <style>
-        /* ================= BASE STYLES ================= */
-        :root {
-            --primary-blue: #06155f;
-            --primary-orange: #f37021;
-            --text-dark: #1e293b;
-            --text-gray: #64748b;
-            --bg-gray: #f8fafc;
-            --border-color: #e2e8f0;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        body { background-color: #e2e8f0; display: flex; justify-content: center; }
-        .app-container { width: 100%; max-width: 480px; background-color: var(--bg-gray); height: 100vh; position: relative; overflow-y: auto; overflow-x: hidden; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
-        .screen { display: none; padding-bottom: 80px; min-height: 100%; background-color: var(--bg-gray); }
-        .screen.active { display: block; }
-        h1, h2, h3 { color: var(--text-dark); }
-        p { color: var(--text-gray); line-height: 1.5; font-size: 14px; }
-
-        /* ================= SCREEN 1 ================= */
-        .hero-image { width: 100%; height: 200px; background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,1)), url('https://images.unsplash.com/photo-1564507592208-027f311fb9c7?auto=format&fit=crop&q=80&w=800') no-repeat center/cover; position: relative; }
-        .top-nav { position: absolute; top: 0; width: 100%; padding: 15px; display: flex; justify-content: space-between; color: white; font-size: 20px; z-index: 10; }
-        .content-padding { padding: 20px; background: white; }
-        .title { font-size: 20px; font-weight: 800; margin-bottom: 15px; line-height: 1.3; }
-        .organizer { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
-        .organizer-logo { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .organizer-logo img { width: 30px; }
-        .organizer-info .label { font-size: 12px; color: var(--text-gray); }
-        .organizer-info .name { font-size: 14px; font-weight: 700; color: var(--primary-blue); display: flex; align-items: center; gap: 4px;}
-        .verified-icon { color: #3b82f6; font-size: 14px; }
-        .progress-section { margin-bottom: 25px; }
-        .amount-collected { font-size: 24px; font-weight: 800; color: var(--primary-orange); margin-bottom: 4px; }
-        .amount-target { font-size: 13px; color: var(--text-gray); margin-bottom: 10px; }
-        .progress-bar-bg { width: 100%; height: 8px; background-color: #e2e8f0; border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
-        .progress-bar-fill { height: 100%; width: 2%; background-color: var(--primary-blue); border-radius: 4px; }
-        .stats { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--text-gray); }
-        
-        /* Tabs */
-        .tabs { display: flex; border-bottom: 1px solid var(--border-color); background: white; padding: 0 20px; }
-        .tab { padding: 15px 10px; font-size: 14px; font-weight: 600; color: var(--text-gray); cursor: pointer; flex: 1; text-align: center; }
-        .tab.active { color: var(--text-dark); border-bottom: 2px solid var(--primary-orange); }
-
-        /* Tab Content */
-        .tab-content { display: none; background: white; }
-        .tab-content.active { display: block; }
-
-        /* Informasi Tab */
-        .description { padding: 20px; }
-        .description h3 { font-size: 15px; margin-bottom: 10px; margin-top: 15px; }
-        .description p { margin-bottom: 15px; text-align: justify; }
-        .read-more { text-align: center; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--primary-blue); margin: 20px; background: white; cursor: pointer; }
-        
-        /* Donatur Tab */
-        .donatur-list { padding: 20px; text-align: center; min-height: 200px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-        .donatur-icon { font-size: 40px; margin-bottom: 15px; opacity: 0.5; }
-        .donatur-list p { font-size: 14px; color: var(--text-gray); }
-
-        /* ================= SCREEN 2 ================= */
-        .page-header { display: flex; align-items: center; padding: 15px 20px; background: white; border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 10; }
-        .page-header .back-btn { font-size: 20px; margin-right: 15px; cursor: pointer; }
-        .page-header h2 { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .amount-list { padding: 20px; display: flex; flex-direction: column; gap: 12px; background: var(--bg-gray); }
-        .amount-card { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 18px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 16px; color: var(--text-dark); cursor: pointer; }
-        .amount-card:hover { border-color: var(--primary-orange); }
-        .amount-card .arrow { color: var(--primary-orange); }
-        .custom-amount { background: white; margin: 0 20px 20px; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); }
-        .input-group { display: flex; align-items: center; background: var(--bg-gray); border-radius: 8px; padding: 12px 15px; }
-        .input-group span { font-weight: 700; font-size: 18px; margin-right: 10px; }
-        .input-group input { border: none; background: transparent; font-size: 18px; font-weight: 700; width: 100%; outline: none; }
-
-        /* ================= SCREEN 3 ================= */
-        .checkout-content { padding: 20px; }
-        .selected-amount-box { background: white; border-radius: 12px; padding: 20px; text-align: center; border: 1px solid var(--border-color); margin-bottom: 20px; }
-        .selected-amount-box .big-amount { font-size: 24px; font-weight: 800; color: var(--text-dark); display: flex; justify-content: center; align-items: center; }
-        .selected-amount-box .big-amount span:first-child { font-size: 16px; margin-right: 10px; }
-        .quick-amounts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 15px; }
-        .quick-btn { padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px; color: var(--text-gray); background: white; cursor: pointer; }
-        .quick-btn.active { border-color: var(--primary-blue); color: var(--primary-blue); font-weight: 600; background: #f0f4ff; }
-        .form-section h3 { font-size: 15px; margin-bottom: 15px; margin-top: 20px; }
-        .form-container { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; margin-top: 15px; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
-        .form-control { width: 100%; padding: 14px 15px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; color: var(--text-dark); outline: none; }
-
-        /* ================= SCREEN 4 ================= */
-        .payment-gateway-header { text-align: center; padding: 20px; background: white; border-bottom: 1px solid var(--border-color); position: relative; }
-        .payment-gateway-header h2 { font-size: 18px; margin-bottom: 5px; }
-        .payment-gateway-header .total { font-size: 24px; font-weight: 800; color: var(--primary-orange); }
-        .payment-methods-list { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-        .payment-option { background: white; border: 2px solid var(--primary-blue); border-radius: 12px; padding: 15px; display: flex; align-items: center; gap: 15px; }
-        .payment-icon { width: 40px; height: 40px; background: #e2e8f0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 10px; color: var(--text-dark); }
-        .payment-details h4 { font-size: 14px; margin-bottom: 2px; }
-        .payment-details p { font-size: 12px; color: var(--text-gray); }
-
-        /* ================= SCREEN 5 ================= */
-        .va-banner { background-color: #0d1655; padding: 20px; padding-bottom: 50px; color: white; }
-        .va-banner .title { font-size: 13px; color: #cbd5e1; margin-bottom: 5px; }
-        .va-banner .datetime { font-size: 16px; font-weight: 700; }
-        .va-main-card { background: white; border-radius: 16px; margin: -30px 20px 20px 20px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: relative; z-index: 5; }
-        .va-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 20px; }
-        .va-header h3 { font-size: 16px; font-weight: 700; color: #0d1655; }
-        .va-number-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 20px; }
-        .va-number-box p { font-size: 13px; color: var(--text-gray); margin-bottom: 10px; }
-        .va-number-box h2 { font-size: 26px; font-weight: 800; color: #0d1655; letter-spacing: 1px; margin-bottom: 5px; }
-        .btn-copy { background: white; border: 1px solid var(--border-color); padding: 8px 20px; border-radius: 20px; font-size: 12px; font-weight: 700; color: var(--text-dark); cursor: pointer; margin-top: 15px;}
-        .total-donation-display { text-align: center; margin-bottom: 20px; }
-        .total-donation-display p { font-size: 13px; color: var(--text-gray); margin-bottom: 5px; }
-        .total-donation-display h2 { font-size: 24px; font-weight: 800; color: var(--text-dark); }
-        
-        details { border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 10px; background: white; }
-        summary { padding: 15px; font-size: 14px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-        summary::-webkit-details-marker { display: none; }
-        summary::after { content: '\2304'; font-size: 18px; color: var(--text-gray); }
-        details[open] summary::after { content: '\2303'; }
-        .details-content { padding: 0 15px 15px 15px; font-size: 13px; color: var(--text-gray); line-height: 1.6; }
-        .details-content ol { padding-left: 15px; }
-        .details-content li { margin-bottom: 8px; }
-        .details-content strong { color: var(--text-dark); }
-
-        .btn-wa { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; padding: 15px; font-size: 15px; font-weight: 700; color: white; cursor: pointer; background: #25D366; border: none; border-radius: 8px; margin-top: 10px; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
-        
-        /* ================= FIXED BOTTOM BARS ================= */
-        .bottom-bar { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: white; padding: 15px 20px; border-top: 1px solid var(--border-color); display: flex; gap: 15px; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 100; }
-        .btn { padding: 14px; border-radius: 8px; font-size: 14px; font-weight: 700; text-align: center; cursor: pointer; border: none; outline: none; }
-        .btn-outline { flex: 1; background: white; border: 1px solid var(--border-color); color: var(--text-dark); }
-        .btn-primary { flex: 2; background: var(--primary-blue); color: white; }
-        .btn-orange { width: 100%; background: var(--primary-orange); color: white; border-radius: 25px; padding: 16px; font-size: 16px; }
-        .btn-disabled { background: #cbd5e1; color: white; cursor: not-allowed; }
-        .total-payment-bar { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: white; padding: 15px 20px; border-top: 1px solid var(--border-color); z-index: 100; display: flex; flex-direction: column; }
-        .total-payment-details { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .total-label { font-size: 12px; color: var(--text-gray); }
-        .total-amount { font-size: 18px; font-weight: 800; color: var(--primary-blue); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06155f">
+<meta name="description" content="Ayo berinfak untuk pembangunan Masjid Jami Meulayo, Aceh Besar.">
+<title>Donasi Masjid Jami Meulayo</title>
+<style>
+:root{--blue:#06155f;--orange:#f37021;--dark:#1e293b;--gray:#64748b;--bg:#f8fafc;--line:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:#e2e8f0;display:flex;justify-content:center;color:var(--dark)}
+.app-container{width:100%;max-width:480px;background:var(--bg);height:100vh;position:relative;overflow-y:auto;overflow-x:hidden;box-shadow:0 0 20px #0002}
+.screen{display:none;min-height:100%;padding-bottom:90px;background:var(--bg)}
+.screen.active{display:block}
+p{color:var(--gray);font-size:14px;line-height:1.6}
+h1,h2,h3{color:var(--dark)}
+.hero-image{height:230px;position:relative;background:linear-gradient(to bottom,transparent 55%,#fff 100%),url('uploads/masjid-meulayo-senja.webp') center 48%/cover no-repeat}
+.top-nav{position:absolute;top:12px;left:15px;right:15px;display:flex;justify-content:space-between;color:white;font-size:22px;text-shadow:0 1px 5px #000}
+.content-padding{padding:18px 20px;background:#fff}
+.title{font-size:21px;font-weight:800;line-height:1.3;margin-bottom:15px}
+.organizer{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.organizer-logo{width:42px;height:42px;border-radius:50%;background:#fff4e9;border:1px solid #fbd0b0;display:grid;place-items:center;font-weight:bold;color:var(--orange)}
+.organizer-info .label{font-size:12px;color:var(--gray)}
+.organizer-info .name{font-size:14px;font-weight:700;color:var(--blue)}
+.verified-icon{color:#1685e8}
+.progress-section{margin-bottom:12px}
+.amount-collected{font-size:25px;font-weight:800;color:var(--orange)}
+.amount-target{font-size:13px;color:var(--gray);margin:4px 0 10px}
+.progress-bar-bg{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.progress-bar-fill{height:100%;width:0;background:var(--blue)}
+.stats{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--gray)}
+.tabs{display:flex;background:white;border-bottom:1px solid var(--line);padding:0 20px}
+.tab{padding:15px 10px;font-size:14px;font-weight:700;color:var(--gray);cursor:pointer;flex:1;text-align:center}
+.tab.active{color:var(--dark);border-bottom:2px solid var(--orange)}
+.tab-content{display:none;background:white}
+.tab-content.active{display:block}
+.description{padding:20px}
+.description h3{font-size:16px;margin:4px 0 10px}
+.description p{margin-bottom:13px;text-align:justify}
+.read-more{margin:0 20px 20px;padding:12px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:14px;font-weight:700;color:var(--blue);cursor:pointer}
+.photo-gallery{background:#fff;padding:0 15px 20px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.photo-gallery img{width:100%;height:125px;object-fit:cover;border-radius:9px}
+.photo-gallery img:first-child{grid-column:span 2;height:185px}
+.donatur-list{padding:35px 20px;text-align:center;min-height:200px}
+.donatur-icon{font-size:40px;margin-bottom:12px;opacity:.5}
+.page-header{display:flex;align-items:center;padding:15px 20px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.back-btn{font-size:22px;margin-right:15px;cursor:pointer}
+.page-header h2{font-size:16px}
+.amount-list{padding:20px;display:flex;flex-direction:column;gap:11px}
+.amount-card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;justify-content:space-between;font-weight:700;cursor:pointer}
+.amount-card:active{border-color:var(--orange)}
+.amount-card .arrow{color:var(--orange)}
+.custom-amount{background:white;margin:0 20px 20px;padding:18px;border-radius:12px;border:1px solid var(--line)}
+.custom-amount label{display:block;font-size:13px;font-weight:700;margin-bottom:10px}
+.input-group{display:flex;align-items:center;background:var(--bg);border-radius:8px;padding:12px}
+.input-group span{font-weight:700;margin-right:10px}
+.input-group input{border:0;background:transparent;font-size:18px;font-weight:700;width:100%;outline:none}
+.checkout-content{padding:20px}
+.selected-amount-box{background:white;border-radius:12px;padding:20px;text-align:center;border:1px solid var(--line);margin-bottom:20px}
+.big-amount{font-size:25px;font-weight:800}
+.quick-amounts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:15px}
+.quick-btn{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--gray);background:white;cursor:pointer}
+.quick-btn.active{border-color:var(--blue);color:var(--blue);font-weight:700;background:#f0f4ff}
+.form-section h3{font-size:15px;margin:20px 0 12px}
+.form-container{background:white;border:1px solid var(--line);border-radius:12px;padding:18px}
+.form-group{margin-bottom:14px}
+.form-group:last-child{margin-bottom:0}
+.form-group label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.form-control{width:100%;padding:13px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.payment-gateway-header{text-align:center;padding:22px;background:white;border-bottom:1px solid var(--line)}
+.payment-gateway-header h2{font-size:17px;margin-bottom:6px}
+.payment-gateway-header .total{font-size:25px;font-weight:800;color:var(--orange)}
+.payment-methods-list{padding:20px}
+.payment-option{background:white;border:2px solid var(--blue);border-radius:12px;padding:15px;display:flex;align-items:center;gap:14px}
+.payment-icon{width:42px;height:42px;background:#fef08a;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:bold}
+.payment-details h4{font-size:14px;margin-bottom:4px}
+.payment-details p{font-size:12px}
+.va-banner{background:#0d1655;padding:20px 20px 50px;color:white}
+.va-banner .banner-title{font-size:13px;color:#cbd5e1;margin-bottom:5px}
+.va-banner .datetime{font-size:16px;font-weight:700}
+.va-main-card{background:white;border-radius:16px;margin:-30px 20px 20px;padding:20px;box-shadow:0 4px 15px #0000000d;position:relative}
+.va-header{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.va-header h3{font-size:16px;color:#0d1655}
+.va-number-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;margin-bottom:18px}
+.va-number-box p{font-size:13px;margin-bottom:8px}
+.va-number-box h2{font-size:25px;color:#0d1655;letter-spacing:1px}
+.va-number-box .account-name{font-weight:700;color:var(--dark);margin-top:6px}
+.btn-copy{background:white;border:1px solid var(--line);padding:8px 18px;border-radius:20px;font-size:12px;font-weight:700;margin-top:12px;cursor:pointer}
+.total-donation-display{text-align:center;margin-bottom:18px}
+.total-donation-display h2{font-size:24px}
+details{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;background:white}
+summary{padding:14px;font-size:14px;font-weight:700;cursor:pointer}
+.details-content{padding:0 15px 15px;font-size:13px;color:var(--gray);line-height:1.6}
+.details-content ol{padding-left:18px}
+.details-content li{margin-bottom:7px}
+.btn-wa{display:flex;justify-content:center;align-items:center;gap:8px;width:calc(100% - 40px);margin:10px 20px;padding:15px;font-size:15px;font-weight:700;color:white;background:#25d366;border:0;border-radius:8px;cursor:pointer}
+.bottom-bar,.total-payment-bar{position:fixed;bottom:0;width:100%;max-width:480px;background:white;padding:13px 18px;border-top:1px solid var(--line);display:flex;gap:10px;box-shadow:0 -2px 10px #0000000d;z-index:100}
+.btn{padding:14px;border-radius:8px;font-size:14px;font-weight:700;text-align:center;cursor:pointer;border:0}
+.btn-outline{flex:1;background:white;border:1px solid var(--line);color:var(--dark)}
+.btn-primary{flex:1.6;background:var(--blue);color:white}
+.btn-orange{width:100%;background:var(--orange);color:white;border-radius:25px;padding:15px;font-size:15px}
+.btn-disabled{background:#cbd5e1!important;cursor:not-allowed}
+.total-payment-bar{display:block}
+.total-payment-details{display:flex;justify-content:space-between;margin-bottom:10px}
+.total-label{font-size:12px;color:var(--gray)}
+.total-amount{font-size:18px;font-weight:800;color:var(--blue)}
+@media(min-width:481px){.bottom-bar,.total-payment-bar{left:50%;transform:translateX(-50%)}}
+</style>
 </head>
 <body>
-
 <div class="app-container">
-
-    <!-- ================= SCREEN 1 ================= -->
-    <div id="screen-1" class="screen active">
-        <div class="hero-image">
-            <div class="top-nav"><span>&#8592;</span><span>&#8681;</span></div>
-        </div>
-        <div class="content-padding">
-            <h1 class="title">Pembangunan Masjid Jami Meulayo</h1>
-            <div class="organizer">
-                <div class="organizer-logo"><img src="https://via.placeholder.com/30/f37021/ffffff?text=MM" alt="Logo"></div>
-                <div class="organizer-info">
-                    <div class="label">Penggalang Dana</div>
-                    <div class="name">BKM Mesjid Jami Meulayo <span class="verified-icon">&#10004;</span></div>
-                </div>
-            </div>
-            <div class="progress-section">
-                <div class="amount-collected">Rp 0</div>
-                <div class="amount-target">terkumpul dari Rp 4.000.000.000</div>
-                <div class="progress-bar-bg"><div class="progress-bar-fill"></div></div>
-                <div class="stats"><span>&#128101; 0 Donatur</span><span>&#128336; 100 Hari lagi</span></div>
-            </div>
-        </div>
-        
-        <!-- Tabs dengan fungsi onclick -->
-        <div class="tabs">
-            <div class="tab active" id="tab-info" onclick="switchTab('info')">Informasi</div>
-            <div class="tab" id="tab-donatur" onclick="switchTab('donatur')">Donatur</div>
-        </div>
-
-        <!-- Konten Tab Informasi -->
-        <div id="content-info" class="tab-content active">
-            <div class="description">
-                <h3>Mari Ambil Bagian dalam Pembangunan Masjid Jami Meulayo</h3>
-                <p>Dari sebuah masjid, shalat ditegakkan, Al-Qur'an dibaca, ilmu dipelajari, dan generasi umat Islam dibina. Kami mengajak seluruh kaum muslimin, khususnya di Kemukiman Meulayo dan sekitarnya, untuk bergotong royong menyelesaikan pembangunan <strong>Masjid Jami Meulayo</strong>.</p>
-                
-                <div id="moreText" style="display: none;">
-                    <p>Menghadirkan masjid yang layak, nyaman, dan representatif membutuhkan perencanaan matang serta dukungan dari banyak pihak. Setiap keping rupiah yang Anda donasikan akan menjadi amal jariyah yang pahalanya terus mengalir.</p>
-                    <p>Mari bersama-sama mengambil bagian dalam memakmurkan rumah Allah. Sekecil apa pun bantuan Anda, sangat berarti bagi kemaslahatan umat.</p>
-                </div>
-            </div>
-            <div class="read-more" id="btnReadMore" onclick="toggleReadMore()">Baca Selengkapnya &#709;</div>
-        </div>
-
-        <!-- Konten Tab Donatur -->
-        <div id="content-donatur" class="tab-content">
-            <div class="donatur-list">
-                <div class="donatur-icon">&#128101;</div>
-                <h3>Belum Ada Donatur</h3>
-                <p style="margin-top: 10px;">Jadilah orang pertama yang berinfaq untuk pembangunan Masjid Jami Meulayo.</p>
-            </div>
-        </div>
-        
-        <div class="bottom-bar">
-            <button class="btn btn-outline">&#10150; Bagikan</button>
-            <button class="btn btn-primary" onclick="goToScreen(2)">Infaq Masjid Sekarang</button>
-        </div>
+  <div id="screen-1" class="screen active">
+    <div class="hero-image"><div class="top-nav"><span>Masjid Jami Meulayo</span><span>☪</span></div></div>
+    <div class="content-padding">
+      <h1 class="title">Pembangunan Masjid Jami Meulayo</h1>
+      <div class="organizer"><div class="organizer-logo">MM</div><div class="organizer-info"><div class="label">Penggalang Dana</div><div class="name">BKM Masjid Jami Meulayo <span class="verified-icon">✔</span></div></div></div>
+      <div class="progress-section"><div class="amount-collected">Rp 0</div><div class="amount-target">terkumpul dari Rp 4.000.000.000</div><div class="progress-bar-bg"><div class="progress-bar-fill"></div></div><div class="stats"><span>👥 0 Donatur</span><span>🕒 Penggalangan dana</span></div></div>
     </div>
-
-    <!-- ================= SCREEN 2 ================= -->
-    <div id="screen-2" class="screen">
-        <div class="page-header"><span class="back-btn" onclick="goToScreen(1)">&#8592;</span><h2>Masjid Jami Meulayo</h2></div>
-        <div style="padding: 20px 20px 0;"><h3 style="text-align: center;">Masukkan Nominal Donasi</h3></div>
-        <div class="amount-list">
-            <div class="amount-card" onclick="selectAmount(100000)"><span>Rp 100.000</span><span class="arrow">&#8250;</span></div>
-            <div class="amount-card" onclick="selectAmount(150000)"><span>Rp 150.000</span><span class="arrow">&#8250;</span></div>
-            <div class="amount-card" onclick="selectAmount(200000)"><span>Rp 200.000</span><span class="arrow">&#8250;</span></div>
-            <div class="amount-card" onclick="selectAmount(300000)"><span>Rp 300.000</span><span class="arrow">&#8250;</span></div>
-            <div class="amount-card" onclick="selectAmount(500000)"><span>Rp 500.000</span><span class="arrow">&#8250;</span></div>
-            <div class="amount-card" onclick="selectAmount(1000000)"><span>Rp 1.000.000</span><span class="arrow">&#8250;</span></div>
+    <div class="tabs"><div class="tab active" id="tab-info" onclick="switchTab('info')">Informasi</div><div class="tab" id="tab-donatur" onclick="switchTab('donatur')">Donatur</div></div>
+    <div id="content-info" class="tab-content active">
+      <div class="description">
+        <h3>Mari Ambil Bagian dalam Pembangunan Masjid Jami Meulayo</h3>
+        <p>Dari sebuah masjid, salat ditegakkan, Al-Qur’an dibaca, ilmu dipelajari, dan generasi umat Islam dibina. Kami mengajak seluruh kaum muslimin, khususnya masyarakat Kemukiman Meulayo dan kaum muslimin di seluruh Indonesia, untuk bergotong royong mendukung pembangunan <strong>Masjid Jami Meulayo</strong>.</p>
+        <div id="moreText" style="display:none">
+          <p>Menghadirkan masjid yang layak, nyaman, dan representatif membutuhkan perencanaan matang serta dukungan dari banyak pihak. Setiap infak yang diberikan, insyaallah menjadi bagian dari amal kebaikan dan amal jariyah.</p>
+          <p>Mari bersama-sama mengambil bagian dalam memakmurkan rumah Allah. Sekecil apa pun bantuan Anda sangat berarti bagi kemaslahatan umat.</p>
+          <p>Semoga Allah SWT membalas setiap kebaikan dengan pahala berlipat ganda. Amin.</p>
         </div>
-        <div class="custom-amount">
-            <label>Masukkan Donasi Lainnya</label>
-            <div class="input-group"><span>Rp</span><input type="number" id="customAmountInput" placeholder="0" oninput="handleCustomInput(this.value)"></div>
-        </div>
-        <div class="bottom-bar" style="background: transparent; border: none; box-shadow: none;">
-            <button id="btnLanjut" class="btn btn-orange btn-disabled" onclick="goToScreen(3)">Lanjut pembayaran</button>
-        </div>
+      </div>
+      <div class="read-more" id="btnReadMore" onclick="toggleReadMore()">Baca Selengkapnya⌄</div>
+      <div class="photo-gallery">
+        <img src="uploads/masjid-meulayo-senja.webp" alt="Masjid Jami Meulayo saat senja">
+        <img src="uploads/masjid-meulayo-depan.webp" alt="Tampak depan Masjid Jami Meulayo">
+        <img src="uploads/masjid-meulayo-samping.webp" alt="Sisi bangunan Masjid Jami Meulayo">
+      </div>
     </div>
+    <div id="content-donatur" class="tab-content"><div class="donatur-list"><div class="donatur-icon">👥</div><h3>Belum Ada Donatur</h3><p style="margin-top:10px">Jadilah salah satu orang pertama yang berinfak untuk pembangunan Masjid Jami Meulayo.</p></div></div>
+    <div class="bottom-bar"><button class="btn btn-outline" onclick="bagikanDonasi()">↗ Bagikan</button><button class="btn btn-primary" onclick="goToScreen(2)">Infak Sekarang</button></div>
+  </div>
 
-    <!-- ================= SCREEN 3 ================= -->
-    <div id="screen-3" class="screen">
-        <div class="page-header"><span class="back-btn" onclick="goToScreen(2)">&#8592;</span><h2>Masjid Jami Meulayo</h2></div>
-        <div class="checkout-content">
-            <div class="selected-amount-box">
-                <div class="big-amount"><span>Rp</span> <span id="displayAmount">100.000</span></div>
-                <div class="quick-amounts">
-                    <div class="quick-btn active" onclick="updateCheckoutAmount(100000, this)">100.000</div>
-                    <div class="quick-btn" onclick="updateCheckoutAmount(150000, this)">150.000</div>
-                    <div class="quick-btn" onclick="updateCheckoutAmount(200000, this)">200.000</div>
-                    <div class="quick-btn" onclick="updateCheckoutAmount(300000, this)">300.000</div>
-                    <div class="quick-btn" onclick="updateCheckoutAmount(500000, this)">500.000</div>
-                    <div class="quick-btn" onclick="updateCheckoutAmount(1000000, this)">1.000.000</div>
-                </div>
-            </div>
-            <div class="form-section">
-                <h3>Data Donatur</h3>
-                <div class="form-container">
-                    <div class="form-group"><label>Nama Lengkap</label><input type="text" id="inputNama" class="form-control" placeholder="Nama Lengkap Anda"></div>
-                    <div class="form-group"><label>Nomor WhatsApp</label><input type="tel" id="inputWA" class="form-control" placeholder="628..."></div>
-                </div>
-            </div>
-        </div>
-        <div class="total-payment-bar">
-            <div class="total-payment-details">
-                <div>
-                    <div class="total-label">Total Pembayaran</div>
-                    <div class="total-amount">Rp <span id="bottomTotalAmount">100.000</span></div>
-                </div>
-            </div>
-            <button class="btn btn-orange" onclick="goToScreen(4)">Lanjut Pembayaran</button>
-        </div>
+  <div id="screen-2" class="screen">
+    <div class="page-header"><span class="back-btn" onclick="goToScreen(1)">←</span><h2>Masjid Jami Meulayo</h2></div>
+    <div style="padding:20px 20px 0"><h3 style="text-align:center">Masukkan Nominal Infak</h3></div>
+    <div class="amount-list">
+      <div class="amount-card" onclick="selectAmount(100000)">Rp 100.000 <span class="arrow">›</span></div>
+      <div class="amount-card" onclick="selectAmount(150000)">Rp 150.000 <span class="arrow">›</span></div>
+      <div class="amount-card" onclick="selectAmount(200000)">Rp 200.000 <span class="arrow">›</span></div>
+      <div class="amount-card" onclick="selectAmount(300000)">Rp 300.000 <span class="arrow">›</span></div>
+      <div class="amount-card" onclick="selectAmount(500000)">Rp 500.000 <span class="arrow">›</span></div>
+      <div class="amount-card" onclick="selectAmount(1000000)">Rp 1.000.000 <span class="arrow">›</span></div>
     </div>
+    <div class="custom-amount"><label>Masukkan nominal lainnya</label><div class="input-group"><span>Rp</span><input type="number" id="customAmountInput" min="1000" inputmode="numeric" placeholder="0" oninput="handleCustomInput(this.value)"></div></div>
+    <div class="bottom-bar" style="background:transparent;border:0;box-shadow:none"><button id="btnLanjut" class="btn btn-orange btn-disabled" onclick="lanjutNominal()">Lanjut pembayaran</button></div>
+  </div>
 
-    <!-- ================= SCREEN 4 ================= -->
-    <div id="screen-4" class="screen">
-        <div class="page-header"><span class="back-btn" onclick="goToScreen(3)">&#8592;</span><h2>Metode Pembayaran</h2></div>
-        
-        <div class="payment-gateway-header">
-            <h2>Total Tagihan</h2>
-            <div class="total">Rp <span id="gatewayTotalAmount">100.000</span></div>
-        </div>
-
-        <div class="payment-methods-list">
-            <div class="payment-option">
-                <div class="payment-icon" style="background:#fef08a; color:#854d0e;">BANK</div>
-                <div class="payment-details">
-                    <h4>Transfer Bank Manual (BSI)</h4>
-                    <p>Konfirmasi otomatis via WhatsApp</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="bottom-bar">
-            <button class="btn btn-orange" onclick="goToScreen(5)">Lihat Instruksi Transfer</button>
-        </div>
+  <div id="screen-3" class="screen">
+    <div class="page-header"><span class="back-btn" onclick="goToScreen(2)">←</span><h2>Data Donatur</h2></div>
+    <div class="checkout-content">
+      <div class="selected-amount-box"><div class="big-amount">Rp <span id="displayAmount">100.000</span></div><div class="quick-amounts">
+        <button class="quick-btn active" onclick="updateCheckoutAmount(100000,this)">100.000</button><button class="quick-btn" onclick="updateCheckoutAmount(150000,this)">150.000</button><button class="quick-btn" onclick="updateCheckoutAmount(200000,this)">200.000</button><button class="quick-btn" onclick="updateCheckoutAmount(300000,this)">300.000</button><button class="quick-btn" onclick="updateCheckoutAmount(500000,this)">500.000</button><button class="quick-btn" onclick="updateCheckoutAmount(1000000,this)">1.000.000</button>
+      </div></div>
+      <div class="form-section"><h3>Data Donatur</h3><div class="form-container">
+        <div class="form-group"><label for="inputNama">Nama Lengkap</label><input type="text" id="inputNama" class="form-control" placeholder="Nama lengkap Anda"></div>
+        <div class="form-group"><label for="inputWA">Nomor WhatsApp</label><input type="tel" id="inputWA" class="form-control" placeholder="08xxxxxxxxxx"></div>
+      </div></div>
     </div>
+    <div class="total-payment-bar"><div class="total-payment-details"><div><div class="total-label">Total Infak</div><div class="total-amount">Rp <span id="bottomTotalAmount">100.000</span></div></div></div><button class="btn btn-orange" onclick="lanjutPembayaran()">Lanjut Pembayaran</button></div>
+  </div>
 
-    <!-- ================= SCREEN 5 ================= -->
-    <div id="screen-5" class="screen">
-        <div class="page-header"><span class="back-btn" onclick="goToScreen(4)">&#8592;</span><h2>Instruksi Pembayaran</h2></div>
-        
-        <div class="va-banner">
-            <div class="title">Segera selesaikan pembayaran Anda</div>
-            <div class="datetime">Transfer Sesuai Nominal</div>
-        </div>
+  <div id="screen-4" class="screen">
+    <div class="page-header"><span class="back-btn" onclick="goToScreen(3)">←</span><h2>Metode Pembayaran</h2></div>
+    <div class="payment-gateway-header"><h2>Total Infak</h2><div class="total">Rp <span id="gatewayTotalAmount">100.000</span></div></div>
+    <div class="payment-methods-list"><div class="payment-option"><div class="payment-icon">BSI</div><div class="payment-details"><h4>Transfer Bank Manual (BSI)</h4><p>Konfirmasi pembayaran melalui WhatsApp</p></div></div></div>
+    <div class="bottom-bar"><button class="btn btn-orange" onclick="goToScreen(5)">Lihat Instruksi Transfer</button></div>
+  </div>
 
-        <div class="va-main-card">
-            <div class="va-header">
-                <h3>Transfer Bank BSI</h3>
-                <div class="va-logo" style="color: #00a39a; font-weight: bold;">BSI</div>
-            </div>
-
-            <div class="va-number-box">
-                <p>Nomor Rekening Panitia</p>
-                <h2>7385 7021 29</h2>
-                <p style="margin-top: 5px; font-size: 13px; font-weight: 600; color: var(--text-dark);">a.n. BKM Mesjid Jami Meulayo</p>
-                <button class="btn-copy" onclick="salinRekening()">Salin Nomor Rekening</button>
-            </div>
-
-            <div class="total-donation-display">
-                <p>Total yang harus ditransfer</p>
-                <h2>Rp <span id="vaTotalAmount">100.000</span></h2>
-            </div>
-
-            <details open>
-                <summary>Cara Pembayaran & Konfirmasi</summary>
-                <div class="details-content">
-                    <ol>
-                        <li>Buka aplikasi M-Banking Anda (BSI Mobile / Bank lain).</li>
-                        <li>Pilih menu Transfer ke Bank BSI.</li>
-                        <li>Masukkan Nomor Rekening: <strong>7385702129</strong>.</li>
-                        <li>Masukkan nominal persis sebesar: <strong>Rp <span id="vaInstruksiAmount">100.000</span></strong>.</li>
-                        <li>Selesaikan transaksi dan <strong>simpan bukti transfer</strong>.</li>
-                        <li>Klik tombol hijau di bawah ini untuk konfirmasi ke Admin via WhatsApp.</li>
-                    </ol>
-                </div>
-            </details>
-        </div>
-
-        <div style="padding: 0 20px;">
-            <button class="btn-wa" onclick="konfirmasiWA()">
-                <span style="font-size: 20px;">&#128172;</span> Konfirmasi via WhatsApp
-            </button>
-        </div>
+  <div id="screen-5" class="screen">
+    <div class="page-header"><span class="back-btn" onclick="goToScreen(4)">←</span><h2>Instruksi Pembayaran</h2></div>
+    <div class="va-banner"><div class="banner-title">Silakan selesaikan infak Anda</div><div class="datetime">Transfer sesuai nominal</div></div>
+    <div class="va-main-card">
+      <div class="va-header"><h3>Transfer Bank BSI</h3><strong style="color:#00a39a">BSI</strong></div>
+      <div class="va-number-box"><p>Nomor Rekening BKM</p><h2>7385 7021 29</h2><p class="account-name">a.n. BKM Masjid Jami Meulayo</p><button class="btn-copy" onclick="salinRekening()">Salin Nomor Rekening</button></div>
+      <div class="total-donation-display"><p>Total yang ditransfer</p><h2>Rp <span id="vaTotalAmount">100.000</span></h2></div>
+      <details open><summary>Cara Pembayaran & Konfirmasi</summary><div class="details-content"><ol>
+        <li>Buka aplikasi mobile banking atau ATM.</li><li>Pilih transfer ke Bank Syariah Indonesia (BSI).</li><li>Masukkan nomor rekening <strong>7385702129</strong>.</li><li>Pastikan nama penerima sesuai sebelum melanjutkan.</li><li>Masukkan nominal <strong>Rp <span id="vaInstruksiAmount">100.000</span></strong>.</li><li>Selesaikan transaksi dan simpan bukti transfer.</li><li>Kirim bukti transfer melalui tombol WhatsApp di bawah.</li>
+      </ol></div></details>
+      <p style="font-size:12px">Pastikan nomor rekening dan nama pemilik rekening benar sebelum melakukan transfer.</p>
     </div>
-
+    <button class="btn-wa" onclick="konfirmasiWA()">💬 Konfirmasi via WhatsApp</button>
+  </div>
 </div>
-
 <script>
-    // STATE APLIKASI
-    let currentAmount = 100000;
-    let namaDonatur = "";
-
-    // FUNGSI PINDAH TAB (INFORMASI / DONATUR)
-    function switchTab(tabName) {
-        // Sembunyikan semua konten tab
-        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-        // Hapus status active dari semua tombol tab
-        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
-
-        // Tampilkan konten yang dipilih dan aktifkan tombol tabnya
-        if(tabName === 'info') {
-            document.getElementById('content-info').classList.add('active');
-            document.getElementById('tab-info').classList.add('active');
-        } else {
-            document.getElementById('content-donatur').classList.add('active');
-            document.getElementById('tab-donatur').classList.add('active');
-        }
+let currentAmount=100000;
+let namaDonatur="";
+let waDonatur="";
+const nomorAdmin="6285206648762";
+function switchTab(tabName){
+  document.querySelectorAll('.tab-content,.tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('content-'+tabName).classList.add('active');
+  document.getElementById('tab-'+tabName).classList.add('active');
+}
+function toggleReadMore(){
+  const more=document.getElementById('moreText'),btn=document.getElementById('btnReadMore');
+  const open=more.style.display==='none';
+  more.style.display=open?'block':'none';
+  btn.textContent=open?'Tutup⌃':'Baca Selengkapnya⌄';
+}
+function goToScreen(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+n).classList.add('active');
+  document.querySelector('.app-container').scrollTop=0;
+  if(n===3)updateUIAmounts();
+  if(n===4)document.getElementById('gatewayTotalAmount').textContent=formatRupiah(currentAmount);
+  if(n===5)updateVAUI();
+}
+function formatRupiah(n){return Number(n).toLocaleString('id-ID');}
+function selectAmount(amount){currentAmount=amount;document.getElementById('customAmountInput').value='';updateUIAmounts();goToScreen(3);}
+function handleCustomInput(value){
+  const amount=Number(value),btn=document.getElementById('btnLanjut');
+  if(Number.isSafeInteger(amount)&&amount>=1000){currentAmount=amount;btn.classList.remove('btn-disabled');}
+  else btn.classList.add('btn-disabled');
+}
+function lanjutNominal(){
+  const value=document.getElementById('customAmountInput').value;
+  if(value&&Number(value)>=1000){currentAmount=Number(value);goToScreen(3);}
+  else alert('Silakan pilih nominal atau masukkan minimal Rp1.000.');
+}
+function updateCheckoutAmount(amount,el){
+  currentAmount=amount;
+  document.querySelectorAll('.quick-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');updateUIAmounts();
+}
+function updateUIAmounts(){
+  ['displayAmount','bottomTotalAmount'].forEach(id=>document.getElementById(id).textContent=formatRupiah(currentAmount));
+}
+function lanjutPembayaran(){
+  namaDonatur=document.getElementById('inputNama').value.trim();
+  waDonatur=document.getElementById('inputWA').value.trim();
+  if(!namaDonatur){alert('Mohon isi nama lengkap Anda.');return;}
+  if(!waDonatur){alert('Mohon isi nomor WhatsApp Anda.');return;}
+  goToScreen(4);
+}
+function updateVAUI(){
+  const amount=formatRupiah(currentAmount);
+  document.getElementById('vaTotalAmount').textContent=amount;
+  document.getElementById('vaInstruksiAmount').textContent=amount;
+}
+async function bagikanDonasi(){
+  const url=window.location.href;
+  const data={title:'Donasi Pembangunan Masjid Jami Meulayo',text:'Mari ambil bagian dalam pembangunan Masjid Jami Meulayo. Setiap infak Anda sangat berarti. Bantu sebarkan ajakan kebaikan ini.',url};
+  if(navigator.share){
+    try{await navigator.share(data);}catch(error){if(error.name!=='AbortError')salinTautan(url);}
+  }else{salinTautan(url);}
+}
+async function salinTautan(url){
+  try{
+    if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);}
+    else{
+      const temp=document.createElement('textarea');temp.value=url;temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);temp.select();
+      const ok=document.execCommand('copy');temp.remove();if(!ok)throw new Error('copy failed');
     }
-
-    // FUNGSI BACA SELENGKAPNYA
-    function toggleReadMore() {
-        var moreText = document.getElementById("moreText");
-        var btn = document.getElementById("btnReadMore");
-        
-        if (moreText.style.display === "none") {
-            moreText.style.display = "block";
-            btn.innerHTML = "Tutup &#708;";
-        } else {
-            moreText.style.display = "none";
-            btn.innerHTML = "Baca Selengkapnya &#709;";
-        }
-    }
-
-    // FUNGSI NAVIGASI HALAMAN
-    function goToScreen(screenNumber) {
-        if (screenNumber === 4) {
-            namaDonatur = document.getElementById('inputNama').value;
-            let waDonatur = document.getElementById('inputWA').value;
-            
-            if (namaDonatur.trim() === "") {
-                alert("Mohon isi Nama Lengkap Anda terlebih dahulu.");
-                return;
-            }
-            if (waDonatur.trim() === "") {
-                alert("Mohon isi Nomor WhatsApp Anda terlebih dahulu.");
-                return;
-            }
-        }
-
-        document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
-        document.getElementById('screen-' + screenNumber).classList.add('active');
-        document.querySelector('.app-container').scrollTop = 0;
-        
-        if(screenNumber === 3) updateUIAmounts();
-        if(screenNumber === 4) document.getElementById('gatewayTotalAmount').innerText = formatRupiah(currentAmount);
-        if(screenNumber === 5) updateVAUI();
-    }
-
-    // FORMAT RUPIAH
-    function formatRupiah(angka) {
-        return angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-    }
-
-    // SCREEN 2
-    function selectAmount(amount) {
-        currentAmount = amount;
-        document.getElementById('customAmountInput').value = amount;
-        document.getElementById('btnLanjut').classList.remove('btn-disabled');
-        setTimeout(() => { goToScreen(3); }, 200);
-    }
-
-    function handleCustomInput(val) {
-        const btn = document.getElementById('btnLanjut');
-        if (val && parseInt(val) > 0) {
-            currentAmount = parseInt(val);
-            btn.classList.remove('btn-disabled');
-        } else {
-            btn.classList.add('btn-disabled');
-        }
-    }
-
-    // SCREEN 3
-    function updateCheckoutAmount(amount, element) {
-        currentAmount = amount;
-        document.querySelectorAll('.quick-btn').forEach(btn => btn.classList.remove('active'));
-        element.classList.add('active');
-        updateUIAmounts();
-    }
-
-    function updateUIAmounts() {
-        document.getElementById('displayAmount').innerText = formatRupiah(currentAmount);
-        document.getElementById('bottomTotalAmount').innerText = formatRupiah(currentAmount);
-    }
-
-    // SCREEN 5
-    function updateVAUI() {
-        let formattedAmount = formatRupiah(currentAmount);
-        document.getElementById('vaTotalAmount').innerText = formattedAmount;
-        document.getElementById('vaInstruksiAmount').innerText = formattedAmount;
-    }
-
-    function salinRekening() {
-        let rekening = "7385702129"; 
-        navigator.clipboard.writeText(rekening).then(() => {
-            alert("Nomor Rekening berhasil disalin: " + rekening);
-        }).catch(err => {
-            alert("Gagal menyalin. Silakan salin manual: " + rekening);
-        });
-    }
-
-    function konfirmasiWA() {
-        let noAdmin = "6285206648762"; 
-        let pesan = `Halo Admin BKM Mesjid Jami Meulayo,%0A%0ASaya ingin mengkonfirmasi donasi:%0A👤 Nama: *${namaDonatur}*%0A💵 Nominal: *Rp ${formatRupiah(currentAmount)}*%0A🏦 Metode: Transfer Bank BSI%0A%0ABerikut saya lampirkan bukti transfernya. Mohon segera diverifikasi. Terima kasih.`;
-        let linkWA = `https://wa.me/${noAdmin}?text=${pesan}`;
-        window.open(linkWA, '_blank');
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-        updateUIAmounts();
-    });
+    alert('Tautan donasi berhasil disalin. Silakan bagikan kepada keluarga dan sahabat.');
+  }catch(e){prompt('Salin tautan halaman donasi ini:',url);}
+}
+async function salinRekening(){
+  const rekening='7385702129';
+  try{await navigator.clipboard.writeText(rekening);alert('Nomor rekening berhasil disalin: '+rekening);}
+  catch(e){prompt('Silakan salin nomor rekening:',rekening);}
+}
+function konfirmasiWA(){
+  const pesan=`Assalamu’alaikum Admin BKM Masjid Jami Meulayo.%0A%0ASaya ingin mengonfirmasi infak pembangunan masjid.%0A Nama: ${encodeURIComponent(namaDonatur)}%0A Nomor WhatsApp: ${encodeURIComponent(waDonatur)}%0A Nominal: Rp ${formatRupiah(currentAmount)}%0A Metode: Transfer Bank BSI%0A%0ASaya akan melampirkan bukti transfer pada percakapan ini. Mohon konfirmasi setelah diterima. Terima kasih.`;
+  window.open(`https://wa.me/${nomorAdmin}?text=${pesan}`,'_blank','noopener');
+}
+document.addEventListener('DOMContentLoaded',updateUIAmounts);
 </script>
-
 </body>
 </html>
