@@ -13,7 +13,6 @@
             --text-gray: #64748b;
             --bg-gray: #f8fafc;
             --border-color: #e2e8f0;
-            --success-green: #10b981;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -39,15 +38,28 @@
         .amount-collected { font-size: 24px; font-weight: 800; color: var(--primary-orange); margin-bottom: 4px; }
         .amount-target { font-size: 13px; color: var(--text-gray); margin-bottom: 10px; }
         .progress-bar-bg { width: 100%; height: 8px; background-color: #e2e8f0; border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
-        .progress-bar-fill { height: 100%; width: 33%; background-color: var(--primary-blue); border-radius: 4px; }
+        .progress-bar-fill { height: 100%; width: 2%; background-color: var(--primary-blue); border-radius: 4px; }
         .stats { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--text-gray); }
+        
+        /* Tabs */
         .tabs { display: flex; border-bottom: 1px solid var(--border-color); background: white; padding: 0 20px; }
         .tab { padding: 15px 10px; font-size: 14px; font-weight: 600; color: var(--text-gray); cursor: pointer; flex: 1; text-align: center; }
         .tab.active { color: var(--text-dark); border-bottom: 2px solid var(--primary-orange); }
-        .description { padding: 20px; background: white; }
+
+        /* Tab Content */
+        .tab-content { display: none; background: white; }
+        .tab-content.active { display: block; }
+
+        /* Informasi Tab */
+        .description { padding: 20px; }
         .description h3 { font-size: 15px; margin-bottom: 10px; margin-top: 15px; }
         .description p { margin-bottom: 15px; text-align: justify; }
-        .read-more { text-align: center; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--primary-blue); margin: 20px; background: white; }
+        .read-more { text-align: center; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--primary-blue); margin: 20px; background: white; cursor: pointer; }
+        
+        /* Donatur Tab */
+        .donatur-list { padding: 20px; text-align: center; min-height: 200px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .donatur-icon { font-size: 40px; margin-bottom: 15px; opacity: 0.5; }
+        .donatur-list p { font-size: 14px; color: var(--text-gray); }
 
         /* ================= SCREEN 2 ================= */
         .page-header { display: flex; align-items: center; padding: 15px 20px; background: white; border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 10; }
@@ -71,27 +83,22 @@
         .quick-btn { padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px; color: var(--text-gray); background: white; cursor: pointer; }
         .quick-btn.active { border-color: var(--primary-blue); color: var(--primary-blue); font-weight: 600; background: #f0f4ff; }
         .form-section h3 { font-size: 15px; margin-bottom: 15px; margin-top: 20px; }
-        .payment-method { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text-gray); }
         .form-container { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; margin-top: 15px; }
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
         .form-control { width: 100%; padding: 14px 15px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; color: var(--text-dark); outline: none; }
-        .warning-box { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 12px; font-size: 12px; color: #9a3412; display: flex; gap: 10px; margin-bottom: 15px; line-height: 1.4; }
-        .checkbox-group { display: flex; align-items: center; gap: 10px; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 15px; cursor: pointer; }
-        .checkbox-group input { width: 18px; height: 18px; accent-color: var(--primary-orange); }
 
-        /* ================= SCREEN 4 (PAYMENT GATEWAY) ================= */
+        /* ================= SCREEN 4 ================= */
         .payment-gateway-header { text-align: center; padding: 20px; background: white; border-bottom: 1px solid var(--border-color); position: relative; }
         .payment-gateway-header h2 { font-size: 18px; margin-bottom: 5px; }
         .payment-gateway-header .total { font-size: 24px; font-weight: 800; color: var(--primary-orange); }
         .payment-methods-list { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-        .payment-option { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; display: flex; align-items: center; gap: 15px; cursor: pointer; transition: 0.2s; }
-        .payment-option.selected { border: 2px solid var(--primary-blue); background: #f0f4ff; }
+        .payment-option { background: white; border: 2px solid var(--primary-blue); border-radius: 12px; padding: 15px; display: flex; align-items: center; gap: 15px; }
         .payment-icon { width: 40px; height: 40px; background: #e2e8f0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 10px; color: var(--text-dark); }
         .payment-details h4 { font-size: 14px; margin-bottom: 2px; }
         .payment-details p { font-size: 12px; color: var(--text-gray); }
 
-        /* ================= SCREEN 5 (INSTRUKSI PEMBAYARAN MANUAL) ================= */
+        /* ================= SCREEN 5 ================= */
         .va-banner { background-color: #0d1655; padding: 20px; padding-bottom: 50px; color: white; }
         .va-banner .title { font-size: 13px; color: #cbd5e1; margin-bottom: 5px; }
         .va-banner .datetime { font-size: 16px; font-weight: 700; }
@@ -116,16 +123,8 @@
         .details-content li { margin-bottom: 8px; }
         .details-content strong { color: var(--text-dark); }
 
-        /* Tombol Konfirmasi WA */
         .btn-wa { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; padding: 15px; font-size: 15px; font-weight: 700; color: white; cursor: pointer; background: #25D366; border: none; border-radius: 8px; margin-top: 10px; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
-        .btn-wa:hover { background: #1ebe5d; }
-
-        .save-card { background: white; border-radius: 16px; margin: 20px; padding: 30px 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        .save-card h3 { font-size: 16px; font-weight: 700; color: #0d1655; margin-bottom: 20px; }
-        .heart-icon-bg { width: 60px; height: 60px; background: #fff7ed; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px auto; color: var(--primary-orange); font-size: 28px; }
-        .save-card p { font-size: 13px; color: var(--text-gray); line-height: 1.5; margin-bottom: 25px; }
-        .btn-save-fav { width: 100%; padding: 15px; border: 1px solid var(--primary-orange); background: white; color: var(--primary-orange); font-size: 14px; font-weight: 700; border-radius: 25px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
-
+        
         /* ================= FIXED BOTTOM BARS ================= */
         .bottom-bar { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: white; padding: 15px 20px; border-top: 1px solid var(--border-color); display: flex; gap: 15px; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 100; }
         .btn { padding: 14px; border-radius: 8px; font-size: 14px; font-weight: 700; text-align: center; cursor: pointer; border: none; outline: none; }
@@ -158,18 +157,42 @@
                 </div>
             </div>
             <div class="progress-section">
-                <div class="amount-collected">Rp 1.328.764.507</div>
+                <div class="amount-collected">Rp 0</div>
                 <div class="amount-target">terkumpul dari Rp 4.000.000.000</div>
                 <div class="progress-bar-bg"><div class="progress-bar-fill"></div></div>
-                <div class="stats"><span>&#128101; 4968 Donatur</span><span>&#128336; 21 Hari lagi</span></div>
+                <div class="stats"><span>&#128101; 0 Donatur</span><span>&#128336; 100 Hari lagi</span></div>
             </div>
         </div>
-        <div class="tabs"><div class="tab active">Informasi</div><div class="tab">Donatur (4968)</div></div>
-        <div class="description">
-            <h3>Mari Ambil Bagian dalam Pembangunan Masjid Jami Meulayo</h3>
-            <p>Dari sebuah masjid, shalat ditegakkan, Al-Qur'an dibaca, ilmu dipelajari, dan generasi umat Islam dibina. Kami mengajak seluruh kaum muslimin, khususnya di Kemukiman Meulayo dan sekitarnya, untuk bergotong royong menyelesaikan pembangunan <strong>Masjid Jami Meulayo</strong>.</p>
+        
+        <!-- Tabs dengan fungsi onclick -->
+        <div class="tabs">
+            <div class="tab active" id="tab-info" onclick="switchTab('info')">Informasi</div>
+            <div class="tab" id="tab-donatur" onclick="switchTab('donatur')">Donatur</div>
         </div>
-        <div class="read-more">Baca Selengkapnya &#709;</div>
+
+        <!-- Konten Tab Informasi -->
+        <div id="content-info" class="tab-content active">
+            <div class="description">
+                <h3>Mari Ambil Bagian dalam Pembangunan Masjid Jami Meulayo</h3>
+                <p>Dari sebuah masjid, shalat ditegakkan, Al-Qur'an dibaca, ilmu dipelajari, dan generasi umat Islam dibina. Kami mengajak seluruh kaum muslimin, khususnya di Kemukiman Meulayo dan sekitarnya, untuk bergotong royong menyelesaikan pembangunan <strong>Masjid Jami Meulayo</strong>.</p>
+                
+                <div id="moreText" style="display: none;">
+                    <p>Menghadirkan masjid yang layak, nyaman, dan representatif membutuhkan perencanaan matang serta dukungan dari banyak pihak. Setiap keping rupiah yang Anda donasikan akan menjadi amal jariyah yang pahalanya terus mengalir.</p>
+                    <p>Mari bersama-sama mengambil bagian dalam memakmurkan rumah Allah. Sekecil apa pun bantuan Anda, sangat berarti bagi kemaslahatan umat.</p>
+                </div>
+            </div>
+            <div class="read-more" id="btnReadMore" onclick="toggleReadMore()">Baca Selengkapnya &#709;</div>
+        </div>
+
+        <!-- Konten Tab Donatur -->
+        <div id="content-donatur" class="tab-content">
+            <div class="donatur-list">
+                <div class="donatur-icon">&#128101;</div>
+                <h3>Belum Ada Donatur</h3>
+                <p style="margin-top: 10px;">Jadilah orang pertama yang berinfaq untuk pembangunan Masjid Jami Meulayo.</p>
+            </div>
+        </div>
+        
         <div class="bottom-bar">
             <button class="btn btn-outline">&#10150; Bagikan</button>
             <button class="btn btn-primary" onclick="goToScreen(2)">Infaq Masjid Sekarang</button>
@@ -231,7 +254,7 @@
         </div>
     </div>
 
-    <!-- ================= SCREEN 4: PAYMENT GATEWAY (SEDERHANA) ================= -->
+    <!-- ================= SCREEN 4 ================= -->
     <div id="screen-4" class="screen">
         <div class="page-header"><span class="back-btn" onclick="goToScreen(3)">&#8592;</span><h2>Metode Pembayaran</h2></div>
         
@@ -241,7 +264,7 @@
         </div>
 
         <div class="payment-methods-list">
-            <div class="payment-option selected">
+            <div class="payment-option">
                 <div class="payment-icon" style="background:#fef08a; color:#854d0e;">BANK</div>
                 <div class="payment-details">
                     <h4>Transfer Bank Manual (BSI)</h4>
@@ -255,7 +278,7 @@
         </div>
     </div>
 
-    <!-- ================= SCREEN 5: INSTRUKSI MANUAL ================= -->
+    <!-- ================= SCREEN 5 ================= -->
     <div id="screen-5" class="screen">
         <div class="page-header"><span class="back-btn" onclick="goToScreen(4)">&#8592;</span><h2>Instruksi Pembayaran</h2></div>
         
@@ -272,9 +295,7 @@
 
             <div class="va-number-box">
                 <p>Nomor Rekening Panitia</p>
-                <!-- NOMOR REKENING DIPERBARUI -->
                 <h2>7385 7021 29</h2>
-                <!-- NAMA REKENING DIPERBARUI -->
                 <p style="margin-top: 5px; font-size: 13px; font-weight: 600; color: var(--text-dark);">a.n. BKM Mesjid Jami Meulayo</p>
                 <button class="btn-copy" onclick="salinRekening()">Salin Nomor Rekening</button>
             </div>
@@ -299,18 +320,10 @@
             </details>
         </div>
 
-        <!-- TOMBOL KONFIRMASI WHATSAPP -->
         <div style="padding: 0 20px;">
             <button class="btn-wa" onclick="konfirmasiWA()">
                 <span style="font-size: 20px;">&#128172;</span> Konfirmasi via WhatsApp
             </button>
-        </div>
-
-        <div class="save-card">
-            <h3>Simpan Program Ini</h3>
-            <div class="heart-icon-bg"><span>&#10084;</span></div>
-            <p>Favoritkan program ini agar Anda dapat mudah menemukannya kembali di menu Akun untuk donasi rutin.</p>
-            <button class="btn-save-fav"><span>&#9734;</span> Simpan ke Favorit</button>
         </div>
     </div>
 
@@ -321,9 +334,39 @@
     let currentAmount = 100000;
     let namaDonatur = "";
 
-    // FUNGSI NAVIGASI
+    // FUNGSI PINDAH TAB (INFORMASI / DONATUR)
+    function switchTab(tabName) {
+        // Sembunyikan semua konten tab
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        // Hapus status active dari semua tombol tab
+        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+
+        // Tampilkan konten yang dipilih dan aktifkan tombol tabnya
+        if(tabName === 'info') {
+            document.getElementById('content-info').classList.add('active');
+            document.getElementById('tab-info').classList.add('active');
+        } else {
+            document.getElementById('content-donatur').classList.add('active');
+            document.getElementById('tab-donatur').classList.add('active');
+        }
+    }
+
+    // FUNGSI BACA SELENGKAPNYA
+    function toggleReadMore() {
+        var moreText = document.getElementById("moreText");
+        var btn = document.getElementById("btnReadMore");
+        
+        if (moreText.style.display === "none") {
+            moreText.style.display = "block";
+            btn.innerHTML = "Tutup &#708;";
+        } else {
+            moreText.style.display = "none";
+            btn.innerHTML = "Baca Selengkapnya &#709;";
+        }
+    }
+
+    // FUNGSI NAVIGASI HALAMAN
     function goToScreen(screenNumber) {
-        // Validasi di Screen 3 sebelum lanjut ke Screen 4
         if (screenNumber === 4) {
             namaDonatur = document.getElementById('inputNama').value;
             let waDonatur = document.getElementById('inputWA').value;
@@ -352,7 +395,7 @@
         return angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     }
 
-    // SCREEN 2: PILIH NOMINAL
+    // SCREEN 2
     function selectAmount(amount) {
         currentAmount = amount;
         document.getElementById('customAmountInput').value = amount;
@@ -370,7 +413,7 @@
         }
     }
 
-    // SCREEN 3: CHECKOUT
+    // SCREEN 3
     function updateCheckoutAmount(amount, element) {
         currentAmount = amount;
         document.querySelectorAll('.quick-btn').forEach(btn => btn.classList.remove('active'));
@@ -383,16 +426,14 @@
         document.getElementById('bottomTotalAmount').innerText = formatRupiah(currentAmount);
     }
 
-    // SCREEN 5: UPDATE UI
+    // SCREEN 5
     function updateVAUI() {
         let formattedAmount = formatRupiah(currentAmount);
         document.getElementById('vaTotalAmount').innerText = formattedAmount;
         document.getElementById('vaInstruksiAmount').innerText = formattedAmount;
     }
 
-    // FUNGSI SALIN REKENING
     function salinRekening() {
-        // REKENING BSI DIPERBARUI
         let rekening = "7385702129"; 
         navigator.clipboard.writeText(rekening).then(() => {
             alert("Nomor Rekening berhasil disalin: " + rekening);
@@ -401,20 +442,13 @@
         });
     }
 
-    // FUNGSI KONFIRMASI WHATSAPP
     function konfirmasiWA() {
-        // ========================================================
-        // NOMOR WHATSAPP ADMIN DIPERBARUI (085206648762 -> 6285206648762)
-        // ========================================================
         let noAdmin = "6285206648762"; 
-        
         let pesan = `Halo Admin BKM Mesjid Jami Meulayo,%0A%0ASaya ingin mengkonfirmasi donasi:%0A👤 Nama: *${namaDonatur}*%0A💵 Nominal: *Rp ${formatRupiah(currentAmount)}*%0A🏦 Metode: Transfer Bank BSI%0A%0ABerikut saya lampirkan bukti transfernya. Mohon segera diverifikasi. Terima kasih.`;
-        
         let linkWA = `https://wa.me/${noAdmin}?text=${pesan}`;
         window.open(linkWA, '_blank');
     }
 
-    // Inisialisasi
     document.addEventListener("DOMContentLoaded", () => {
         updateUIAmounts();
     });
