@@ -15,7 +15,7 @@ body{background:#e2e8f0;display:flex;justify-content:center;color:var(--dark)}
 .screen.active{display:block}
 p{color:var(--gray);font-size:14px;line-height:1.6}
 h1,h2,h3{color:var(--dark)}
-.hero-image{height:230px;position:relative;background:linear-gradient(to bottom,transparent 55%,#fff 100%),url('uploads/1000230576.webp') center 48%/cover no-repeat}
+.hero-image{height:230px;position:relative;background:linear-gradient(to bottom,transparent 55%,#fff 100%),url('uploads/masjid-depan-senja.webp') center 48%/cover no-repeat}
 .top-nav{position:absolute;top:12px;left:15px;right:15px;display:flex;justify-content:space-between;color:white;font-size:22px;text-shadow:0 1px 5px #000}
 .content-padding{padding:18px 20px;background:#fff}
 .title{font-size:21px;font-weight:800;line-height:1.3;margin-bottom:15px}
@@ -95,7 +95,7 @@ summary{padding:14px;font-size:14px;font-weight:700;cursor:pointer}
 .details-content ol{padding-left:18px}
 .details-content li{margin-bottom:7px}
 .btn-wa{display:flex;justify-content:center;align-items:center;gap:8px;width:calc(100% - 40px);margin:10px 20px;padding:15px;font-size:15px;font-weight:700;color:white;background:#25d366;border:0;border-radius:8px;cursor:pointer}
-.bottom-bar,.total-payment-bar{position:fixed;bottom:0;width:100%;max-width:480px;background:white;padding:13px 18px;border-top:1px solid var(--line);display:flex;gap:10px;box-shadow:0 -2px 10px #0000000d;z-index:100}
+.bottom-bar,.total-payment-bar{position:fixed;bottom:0;width:100%;max-width:480px;background:white;padding:13px 18px;border-top:1px solid var(--line);display:flex;gap:10px;box-shadow:0 -2px 10px #0000;z-index:100}
 .btn{padding:14px;border-radius:8px;font-size:14px;font-weight:700;text-align:center;cursor:pointer;border:0}
 .btn-outline{flex:1;background:white;border:1px solid var(--line);color:var(--dark)}
 .btn-primary{flex:1.6;background:var(--blue);color:white}
@@ -114,8 +114,8 @@ summary{padding:14px;font-size:14px;font-weight:700;cursor:pointer}
     <div class="hero-image"><div class="top-nav"><span>Masjid Jami Meulayo</span><span>☪</span></div></div>
     <div class="content-padding">
       <h1 class="title">Pembangunan Masjid Jami Meulayo</h1>
-      <div class="organizer"><div class="organizer-logo">MM</div><div class="organizer-info"><div class="label">Penggalang Dana</div><div class="name">BKM Masjid Jami Meulayo <span class="verified-icon">✔</span></div></div></div>
-      <div class="progress-section"><div class="amount-collected">Rp 0</div><div class="amount-target">terkumpul dari Rp 4.000.000.000</div><div class="progress-bar-bg"><div class="progress-bar-fill"></div></div><div class="stats"><span>👥 0 Donatur</span><span>🕒 Penggalangan dana</span></div></div>
+      <div class="organizer"><div class="organizer-logo">MM</div><div class="organizer-info"><div class="label">Penggalang Dana</div><div class="name">BKM Masjid Jami Meulayo <span class="verified-icon">✓</span></div></div></div>
+      <div class="progress-section"><div class="amount-collected">Rp 0</div><div class="amount-target">terkumpul dari Rp 4.000.000.000</div><div class="progress-bar-bg"><div class="progress-bar-fill"></div></div><div class="stats"><span>🚩 0 Donatur</span><span>📅 Pembangunan dana</span></div></div>
     </div>
     <div class="tabs"><div class="tab active" id="tab-info" onclick="switchTab('info')">Informasi</div><div class="tab" id="tab-donatur" onclick="switchTab('donatur')">Donatur</div></div>
     <div id="content-info" class="tab-content active">
@@ -130,9 +130,9 @@ summary{padding:14px;font-size:14px;font-weight:700;cursor:pointer}
       </div>
       <div class="read-more" id="btnReadMore" onclick="toggleReadMore()">Baca Selengkapnya⌄</div>
       <div class="photo-gallery">
-        <img src="uploads/1000230576.webp" alt="Masjid Jami Meulayo saat senja">
-        <img src="uploads/1000230578.webp" alt="Tampak depan Masjid Jami Meulayo">
-        <img src="uploads/1000230579.webp" alt="Sisi bangunan Masjid Jami Meulayo">
+        <img src="uploads/masjid-depan-senja.webp" alt="Masjid Jami Meulayo saat senja">
+        <img src="uploads/masjid-serambi.webp" alt="Tampak depan Masjid Jami Meulayo">
+        <img src="uploads/masjid-samping.webp" alt="Sisi bangunan Masjid Jami Meulayo">
       </div>
     </div>
     <div id="content-donatur" class="tab-content"><div class="donatur-list"><div class="donatur-icon">👥</div><h3>Belum Ada Donatur</h3><p style="margin-top:10px">Jadilah salah satu orang pertama yang berinfak untuk pembangunan Masjid Jami Meulayo.</p></div></div>
@@ -195,83 +195,21 @@ let currentAmount=100000;
 let namaDonatur="";
 let waDonatur="";
 const nomorAdmin="6285206648762";
-function switchTab(tabName){
-  document.querySelectorAll('.tab-content,.tab').forEach(el=>el.classList.remove('active'));
-  document.getElementById('content-'+tabName).classList.add('active');
-  document.getElementById('tab-'+tabName).classList.add('active');
-}
-function toggleReadMore(){
-  const more=document.getElementById('moreText'),btn=document.getElementById('btnReadMore');
-  const open=more.style.display==='none';
-  more.style.display=open?'block':'none';
-  btn.textContent=open?'Tutup⌃':'Baca Selengkapnya⌄';
-}
-function goToScreen(n){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById('screen-'+n).classList.add('active');
-  document.querySelector('.app-container').scrollTop=0;
-  if(n===3)updateUIAmounts();
-  if(n===4)document.getElementById('gatewayTotalAmount').textContent=formatRupiah(currentAmount);
-  if(n===5)updateVAUI();
-}
-function formatRupiah(n){return Number(n).toLocaleString('id-ID');}
-function selectAmount(amount){currentAmount=amount;document.getElementById('customAmountInput').value='';updateUIAmounts();goToScreen(3);}
-function handleCustomInput(value){
-  const amount=Number(value),btn=document.getElementById('btnLanjut');
-  if(Number.isSafeInteger(amount)&&amount>=1000){currentAmount=amount;btn.classList.remove('btn-disabled');}
-  else btn.classList.add('btn-disabled');
-}
-function lanjutNominal(){
-  const value=document.getElementById('customAmountInput').value;
-  if(value&&Number(value)>=1000){currentAmount=Number(value);goToScreen(3);}
-  else alert('Silakan pilih nominal atau masukkan minimal Rp1.000.');
-}
-function updateCheckoutAmount(amount,el){
-  currentAmount=amount;
-  document.querySelectorAll('.quick-btn').forEach(b=>b.classList.remove('active'));
-  el.classList.add('active');updateUIAmounts();
-}
-function updateUIAmounts(){
-  ['displayAmount','bottomTotalAmount'].forEach(id=>document.getElementById(id).textContent=formatRupiah(currentAmount));
-}
-function lanjutPembayaran(){
-  namaDonatur=document.getElementById('inputNama').value.trim();
-  waDonatur=document.getElementById('inputWA').value.trim();
-  if(!namaDonatur){alert('Mohon isi nama lengkap Anda.');return;}
-  if(!waDonatur){alert('Mohon isi nomor WhatsApp Anda.');return;}
-  goToScreen(4);
-}
-function updateVAUI(){
-  const amount=formatRupiah(currentAmount);
-  document.getElementById('vaTotalAmount').textContent=amount;
-  document.getElementById('vaInstruksiAmount').textContent=amount;
-}
-async function bagikanDonasi(){
-  const url=window.location.href;
-  const data={title:'Donasi Pembangunan Masjid Jami Meulayo',text:'Mari ambil bagian dalam pembangunan Masjid Jami Meulayo. Setiap infak Anda sangat berarti. Bantu sebarkan ajakan kebaikan ini.',url};
-  if(navigator.share){
-    try{await navigator.share(data);}catch(error){if(error.name!=='AbortError')salinTautan(url);}
-  }else{salinTautan(url);}
-}
-async function salinTautan(url){
-  try{
-    if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);}
-    else{
-      const temp=document.createElement('textarea');temp.value=url;temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);temp.select();
-      const ok=document.execCommand('copy');temp.remove();if(!ok)throw new Error('copy failed');
-    }
-    alert('Tautan donasi berhasil disalin. Silakan bagikan kepada keluarga dan sahabat.');
-  }catch(e){prompt('Salin tautan halaman donasi ini:',url);}
-}
-async function salinRekening(){
-  const rekening='7385702129';
-  try{await navigator.clipboard.writeText(rekening);alert('Nomor rekening berhasil disalin: '+rekening);}
-  catch(e){prompt('Silakan salin nomor rekening:',rekening);}
-}
-function konfirmasiWA(){
-  const pesan=`Assalamu’alaikum Admin BKM Masjid Jami Meulayo.%0A%0ASaya ingin mengonfirmasi infak pembangunan masjid.%0A Nama: ${encodeURIComponent(namaDonatur)}%0A Nomor WhatsApp: ${encodeURIComponent(waDonatur)}%0A Nominal: Rp ${formatRupiah(currentAmount)}%0A Metode: Transfer Bank BSI%0A%0ASaya akan melampirkan bukti transfer pada percakapan ini. Mohon konfirmasi setelah diterima. Terima kasih.`;
-  window.open(`https://wa.me/${nomorAdmin}?text=${pesan}`,'_blank','noopener');
-}
+function switchTab(tabName){document.querySelectorAll('.tab-content,.tab').forEach(el=>el.classList.remove('active'));document.getElementById('content-'+tabName).classList.add('active');document.getElementById('tab-'+tabName).classList.add('active')}
+function toggleReadMore(){const more=document.getElementById('moreText'),btn=document.getElementById('btnReadMore');const open=more.style.display==='none';more.style.display=open?'block':'none';btn.textContent=open?'Tutup⌃':'Baca Selengkapnya⌄'}
+function goToScreen(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+n).classList.add('active');document.querySelector('.app-container').scrollTop=0;if(n===3)updateUIAmounts();if(n===4)document.getElementById('gatewayTotalAmount').textContent=formatRupiah(currentAmount);if(n===5)updateVAUI()}
+function formatRupiah(n){return Number(n).toLocaleString('id-ID')}
+function selectAmount(amount){currentAmount=amount;document.getElementById('customAmountInput').value='';updateUIAmounts();goToScreen(3)}
+function handleCustomInput(value){const amount=Number(value),btn=document.getElementById('btnLanjut');if(Number.isSafeInteger(amount)&&amount>=1000){currentAmount=amount;btn.classList.remove('btn-disabled')}else btn.classList.add('btn-disabled')}
+function lanjutNominal(){const value=document.getElementById('customAmountInput').value;if(value&&Number(value)>=1000){currentAmount=Number(value);goToScreen(3)}else alert('Silakan pilih nominal atau masukkan minimal Rp1.000.')}
+function updateCheckoutAmount(amount,el){currentAmount=amount;document.querySelectorAll('.quick-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');updateUIAmounts()}
+function updateUIAmounts(){['displayAmount','bottomTotalAmount'].forEach(id=>document.getElementById(id).textContent=formatRupiah(currentAmount))}
+function lanjutPembayaran(){namaDonatur=document.getElementById('inputNama').value.trim();waDonatur=document.getElementById('inputWA').value.trim();if(!namaDonatur){alert('Mohon isi nama lengkap Anda.');return}if(!waDonatur){alert('Mohon isi nomor WhatsApp Anda.');return}goToScreen(4)}
+function updateVAUI(){const amount=formatRupiah(currentAmount);document.getElementById('vaTotalAmount').textContent=amount;document.getElementById('vaInstruksiAmount').textContent=amount}
+async function bagikanDonasi(){const url=window.location.href;const data={title:'Donasi Pembangunan Masjid Jami Meulayo',text:'Mari ambil bagian dalam pembangunan Masjid Jami Meulayo. Setiap infak Anda sangat berarti. Bantu sebarkan ajakan kebaikan ini.',url};if(navigator.share){try{await navigator.share(data)}catch(error){if(error.name!=='AbortError')salinTautan(url)}}else{salinTautan(url)}}
+async function salinTautan(url){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url)}else{const temp=document.createElement('textarea');temp.value=url;temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);temp.select();const ok=document.execCommand('copy');temp.remove();if(!ok)throw new Error('copy failed')}alert('Tautan donasi berhasil disalin. Silakan bagikan kepada keluarga dan sahabat.')}catch(e){prompt('Salin tautan halaman donasi ini:',url)}}
+async function salinRekening(){const rekening='7385702129';try{await navigator.clipboard.writeText(rekening);alert('Nomor rekening berhasil disalin: '+rekening)}catch(e){prompt('Silakan salin nomor rekening:',rekening)}}
+function konfirmasiWA(){const pesan=`Assalamu’alaikum Admin BKM Masjid Jami Meulayo.%0A%0ASaya ingin mengonfirmasi infak pembangunan masjid.%0A Nama: ${encodeURIComponent(namaDonatur)}%0A Nomor WhatsApp: ${encodeURIComponent(waDonatur)}%0A Nominal: Rp ${formatRupiah(currentAmount)}%0A Metode: Transfer Bank BSI%0A%0ASaya akan melampirkan bukti transfer pada percakapan ini. Mohon konfirmasi setelah diterima. Terima kasih.`;window.open(`https://wa.me/${nomorAdmin}?text=${pesan}`,'_blank','noopener')}
 document.addEventListener('DOMContentLoaded',updateUIAmounts);
 </script>
 </body>
