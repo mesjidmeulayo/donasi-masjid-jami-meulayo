@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Donasi Masjid Jami Meulayo</title>
+    <style>
+        /* ================= BASE STYLES ================= */
+        :root {
+            --primary-blue: #06155f;
+            --primary-orange: #f37021;
+            --text-dark: #1e293b;
+            --text-gray: #64748b;
+            --bg-gray: #f8fafc;
+            --border-color: #e2e8f0;
+            --success-green: #10b981;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: #e2e8f0; display: flex; justify-content: center; }
+        .app-container { width: 100%; max-width: 480px; background-color: var(--bg-gray); height: 100vh; position: relative; overflow-y: auto; overflow-x: hidden; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        .screen { display: none; padding-bottom: 80px; min-height: 100%; background-color: var(--bg-gray); }
+        .screen.active { display: block; }
+        h1, h2, h3 { color: var(--text-dark); }
+        p { color: var(--text-gray); line-height: 1.5; font-size: 14px; }
+
+        /* ================= SCREEN 1 ================= */
+        .hero-image { width: 100%; height: 200px; background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,1)), url('https://images.unsplash.com/photo-1564507592208-027f311fb9c7?auto=format&fit=crop&q=80&w=800') no-repeat center/cover; position: relative; }
+        .top-nav { position: absolute; top: 0; width: 100%; padding: 15px; display: flex; justify-content: space-between; color: white; font-size: 20px; z-index: 10; }
+        .content-padding { padding: 20px; background: white; }
+        .title { font-size: 20px; font-weight: 800; margin-bottom: 15px; line-height: 1.3; }
+        .organizer { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+        .organizer-logo { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .organizer-logo img { width: 30px; }
+        .organizer-info .label { font-size: 12px; color: var(--text-gray); }
+        .organizer-info .name { font-size: 14px; font-weight: 700; color: var(--primary-blue); display: flex; align-items: center; gap: 4px;}
+        .verified-icon { color: #3b82f6; font-size: 14px; }
+        .progress-section { margin-bottom: 25px; }
+        .amount-collected { font-size: 24px; font-weight: 800; color: var(--primary-orange); margin-bottom: 4px; }
+        .amount-target { font-size: 13px; color: var(--text-gray); margin-bottom: 10px; }
+        .progress-bar-bg { width: 100%; height: 8px; background-color: #e2e8f0; border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+        .progress-bar-fill { height: 100%; width: 33%; background-color: var(--primary-blue); border-radius: 4px; }
+        .stats { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--text-gray); }
+        .tabs { display: flex; border-bottom: 1px solid var(--border-color); background: white; padding: 0 20px; }
+        .tab { padding: 15px 10px; font-size: 14px; font-weight: 600; color: var(--text-gray); cursor: pointer; flex: 1; text-align: center; }
+        .tab.active { color: var(--text-dark); border-bottom: 2px solid var(--primary-orange); }
+        .description { padding: 20px; background: white; }
+        .description h3 { font-size: 15px; margin-bottom: 10px; margin-top: 15px; }
+        .description p { margin-bottom: 15px; text-align: justify; }
+        .read-more { text-align: center; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--primary-blue); margin: 20px; background: white; }
+
+        /* ================= SCREEN 2 ================= */
+        .page-header { display: flex; align-items: center; padding: 15px 20px; background: white; border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 10; }
+        .page-header .back-btn { font-size: 20px; margin-right: 15px; cursor: pointer; }
+        .page-header h2 { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .amount-list { padding: 20px; display: flex; flex-direction: column; gap: 12px; background: var(--bg-gray); }
+        .amount-card { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 18px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 16px; color: var(--text-dark); cursor: pointer; }
+        .amount-card:hover { border-color: var(--primary-orange); }
+        .amount-card .arrow { color: var(--primary-orange); }
+        .custom-amount { background: white; margin: 0 20px 20px; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .input-group { display: flex; align-items: center; background: var(--bg-gray); border-radius: 8px; padding: 12px 15px; }
+        .input-group span { font-weight: 700; font-size: 18px; margin-right: 10px; }
+        .input-group input { border: none; background: transparent; font-size: 18px; font-weight: 700; width: 100%; outline: none; }
+
+        /* ================= SCREEN 3 ================= */
+        .checkout-content { padding: 20px; }
+        .selected-amount-box { background: white; border-radius: 12px; padding: 20px; text-align: center; border: 1px solid var(--border-color); margin-bottom: 20px; }
+        .selected-amount-box .big-amount { font-size: 24px; font-weight: 800; color: var(--text-dark); display: flex; justify-content: center; align-items: center; }
+        .selected-amount-box .big-amount span:first-child { font-size: 16px; margin-right: 10px; }
+        .quick-amounts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 15px; }
+        .quick-btn { padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 13px; color: var(--text-gray); background: white; cursor: pointer; }
+        .quick-btn.active { border-color: var(--primary-blue); color: var(--primary-blue); font-weight: 600; background: #f0f4ff; }
+        .form-section h3 { font-size: 15px; margin-bottom: 15px; margin-top: 20px; }
+        .payment-method { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text-gray); }
+        .form-container { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; margin-top: 15px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+        .form-control { width: 100%; padding: 14px 15px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; color: var(--text-dark); outline: none; }
+        .warning-box { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 12px; font-size: 12px; color: #9a3412; display: flex; gap: 10px; margin-bottom: 15px; line-height: 1.4; }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 15px; cursor: pointer; }
+        .checkbox-group input { width: 18px; height: 18px; accent-color: var(--primary-orange); }
+
+        /* ================= SCREEN 4 (PAYMENT GATEWAY) ================= */
+        .payment-gateway-header { text-align: center; padding: 20px; background: white; border-bottom: 1px solid var(--border-color); position: relative; }
+        .payment-gateway-header h2 { font-size: 18px; margin-bottom: 5px; }
+        .payment-gateway-header .total { font-size: 24px; font-weight: 800; color: var(--primary-orange); }
+        .payment-methods-list { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+        .payment-option { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; display: flex; align-items: center; gap: 15px; cursor: pointer; transition: 0.2s; }
+        .payment-option.selected { border: 2px solid var(--primary-blue); background: #f0f4ff; }
+        .payment-icon { width: 40px; height: 40px; background: #e2e8f0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 10px; color: var(--text-dark); }
+        .payment-details h4 { font-size: 14px; margin-bottom: 2px; }
+        .payment-details p { font-size: 12px; color: var(--text-gray); }
+
+        /* ================= SCREEN 5 (INSTRUKSI PEMBAYARAN MANUAL) ================= */
+        .va-banner { background-color: #0d1655; padding: 20px; padding-bottom: 50px; color: white; }
+        .va-banner .title { font-size: 13px; color: #cbd5e1; margin-bottom: 5px; }
+        .va-banner .datetime { font-size: 16px; font-weight: 700; }
+        .va-main-card { background: white; border-radius: 16px; margin: -30px 20px 20px 20px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: relative; z-index: 5; }
+        .va-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 20px; }
+        .va-header h3 { font-size: 16px; font-weight: 700; color: #0d1655; }
+        .va-number-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 20px; }
+        .va-number-box p { font-size: 13px; color: var(--text-gray); margin-bottom: 10px; }
+        .va-number-box h2 { font-size: 26px; font-weight: 800; color: #0d1655; letter-spacing: 1px; margin-bottom: 5px; }
+        .btn-copy { background: white; border: 1px solid var(--border-color); padding: 8px 20px; border-radius: 20px; font-size: 12px; font-weight: 700; color: var(--text-dark); cursor: pointer; margin-top: 15px;}
+        .total-donation-display { text-align: center; margin-bottom: 20px; }
+        .total-donation-display p { font-size: 13px; color: var(--text-gray); margin-bottom: 5px; }
+        .total-donation-display h2 { font-size: 24px; font-weight: 800; color: var(--text-dark); }
+        
+        details { border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 10px; background: white; }
+        summary { padding: 15px; font-size: 14px; font-weight: 600; color: var(--text-dark); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '\2304'; font-size: 18px; color: var(--text-gray); }
+        details[open] summary::after { content: '\2303'; }
+        .details-content { padding: 0 15px 15px 15px; font-size: 13px; color: var(--text-gray); line-height: 1.6; }
+        .details-content ol { padding-left: 15px; }
+        .details-content li { margin-bottom: 8px; }
+        .details-content strong { color: var(--text-dark); }
+
+        /* Tombol Konfirmasi WA */
+        .btn-wa { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; padding: 15px; font-size: 15px; font-weight: 700; color: white; cursor: pointer; background: #25D366; border: none; border-radius: 8px; margin-top: 10px; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
+        .btn-wa:hover { background: #1ebe5d; }
+
+        .save-card { background: white; border-radius: 16px; margin: 20px; padding: 30px 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .save-card h3 { font-size: 16px; font-weight: 700; color: #0d1655; margin-bottom: 20px; }
+        .heart-icon-bg { width: 60px; height: 60px; background: #fff7ed; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px auto; color: var(--primary-orange); font-size: 28px; }
+        .save-card p { font-size: 13px; color: var(--text-gray); line-height: 1.5; margin-bottom: 25px; }
+        .btn-save-fav { width: 100%; padding: 15px; border: 1px solid var(--primary-orange); background: white; color: var(--primary-orange); font-size: 14px; font-weight: 700; border-radius: 25px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
+
+        /* ================= FIXED BOTTOM BARS ================= */
+        .bottom-bar { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: white; padding: 15px 20px; border-top: 1px solid var(--border-color); display: flex; gap: 15px; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 100; }
+        .btn { padding: 14px; border-radius: 8px; font-size: 14px; font-weight: 700; text-align: center; cursor: pointer; border: none; outline: none; }
+        .btn-outline { flex: 1; background: white; border: 1px solid var(--border-color); color: var(--text-dark); }
+        .btn-primary { flex: 2; background: var(--primary-blue); color: white; }
+        .btn-orange { width: 100%; background: var(--primary-orange); color: white; border-radius: 25px; padding: 16px; font-size: 16px; }
+        .btn-disabled { background: #cbd5e1; color: white; cursor: not-allowed; }
+        .total-payment-bar { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: white; padding: 15px 20px; border-top: 1px solid var(--border-color); z-index: 100; display: flex; flex-direction: column; }
+        .total-payment-details { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .total-label { font-size: 12px; color: var(--text-gray); }
+        .total-amount { font-size: 18px; font-weight: 800; color: var(--primary-blue); }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- ================= SCREEN 1 ================= -->
+    <div id="screen-1" class="screen active">
+        <div class="hero-image">
+            <div class="top-nav"><span>&#8592;</span><span>&#8681;</span></div>
+        </div>
+        <div class="content-padding">
+            <h1 class="title">Pembangunan Masjid Jami Meulayo</h1>
+            <div class="organizer">
+                <div class="organizer-logo"><img src="https://via.placeholder.com/30/f37021/ffffff?text=MM" alt="Logo"></div>
+                <div class="organizer-info">
+                    <div class="label">Penggalang Dana</div>
+                    <div class="name">BKM Mesjid Jami Meulayo <span class="verified-icon">&#10004;</span></div>
+                </div>
+            </div>
+            <div class="progress-section">
+                <div class="amount-collected">Rp 1.328.764.507</div>
+                <div class="amount-target">terkumpul dari Rp 4.000.000.000</div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill"></div></div>
+                <div class="stats"><span>&#128101; 4968 Donatur</span><span>&#128336; 21 Hari lagi</span></div>
+            </div>
+        </div>
+        <div class="tabs"><div class="tab active">Informasi</div><div class="tab">Donatur (4968)</div></div>
+        <div class="description">
+            <h3>Mari Ambil Bagian dalam Pembangunan Masjid Jami Meulayo</h3>
+            <p>Dari sebuah masjid, shalat ditegakkan, Al-Qur'an dibaca, ilmu dipelajari, dan generasi umat Islam dibina. Kami mengajak seluruh kaum muslimin, khususnya di Kemukiman Meulayo dan sekitarnya, untuk bergotong royong menyelesaikan pembangunan <strong>Masjid Jami Meulayo</strong>.</p>
+        </div>
+        <div class="read-more">Baca Selengkapnya &#709;</div>
+        <div class="bottom-bar">
+            <button class="btn btn-outline">&#10150; Bagikan</button>
+            <button class="btn btn-primary" onclick="goToScreen(2)">Infaq Masjid Sekarang</button>
+        </div>
+    </div>
+
+    <!-- ================= SCREEN 2 ================= -->
+    <div id="screen-2" class="screen">
+        <div class="page-header"><span class="back-btn" onclick="goToScreen(1)">&#8592;</span><h2>Masjid Jami Meulayo</h2></div>
+        <div style="padding: 20px 20px 0;"><h3 style="text-align: center;">Masukkan Nominal Donasi</h3></div>
+        <div class="amount-list">
+            <div class="amount-card" onclick="selectAmount(100000)"><span>Rp 100.000</span><span class="arrow">&#8250;</span></div>
+            <div class="amount-card" onclick="selectAmount(150000)"><span>Rp 150.000</span><span class="arrow">&#8250;</span></div>
+            <div class="amount-card" onclick="selectAmount(200000)"><span>Rp 200.000</span><span class="arrow">&#8250;</span></div>
+            <div class="amount-card" onclick="selectAmount(300000)"><span>Rp 300.000</span><span class="arrow">&#8250;</span></div>
+            <div class="amount-card" onclick="selectAmount(500000)"><span>Rp 500.000</span><span class="arrow">&#8250;</span></div>
+            <div class="amount-card" onclick="selectAmount(1000000)"><span>Rp 1.000.000</span><span class="arrow">&#8250;</span></div>
+        </div>
+        <div class="custom-amount">
+            <label>Masukkan Donasi Lainnya</label>
+            <div class="input-group"><span>Rp</span><input type="number" id="customAmountInput" placeholder="0" oninput="handleCustomInput(this.value)"></div>
+        </div>
+        <div class="bottom-bar" style="background: transparent; border: none; box-shadow: none;">
+            <button id="btnLanjut" class="btn btn-orange btn-disabled" onclick="goToScreen(3)">Lanjut pembayaran</button>
+        </div>
+    </div>
+
+    <!-- ================= SCREEN 3 ================= -->
+    <div id="screen-3" class="screen">
+        <div class="page-header"><span class="back-btn" onclick="goToScreen(2)">&#8592;</span><h2>Masjid Jami Meulayo</h2></div>
+        <div class="checkout-content">
+            <div class="selected-amount-box">
+                <div class="big-amount"><span>Rp</span> <span id="displayAmount">100.000</span></div>
+                <div class="quick-amounts">
+                    <div class="quick-btn active" onclick="updateCheckoutAmount(100000, this)">100.000</div>
+                    <div class="quick-btn" onclick="updateCheckoutAmount(150000, this)">150.000</div>
+                    <div class="quick-btn" onclick="updateCheckoutAmount(200000, this)">200.000</div>
+                    <div class="quick-btn" onclick="updateCheckoutAmount(300000, this)">300.000</div>
+                    <div class="quick-btn" onclick="updateCheckoutAmount(500000, this)">500.000</div>
+                    <div class="quick-btn" onclick="updateCheckoutAmount(1000000, this)">1.000.000</div>
+                </div>
+            </div>
+            <div class="form-section">
+                <h3>Data Donatur</h3>
+                <div class="form-container">
+                    <div class="form-group"><label>Nama Lengkap</label><input type="text" id="inputNama" class="form-control" placeholder="Nama Lengkap Anda"></div>
+                    <div class="form-group"><label>Nomor WhatsApp</label><input type="tel" id="inputWA" class="form-control" placeholder="628..."></div>
+                </div>
+            </div>
+        </div>
+        <div class="total-payment-bar">
+            <div class="total-payment-details">
+                <div>
+                    <div class="total-label">Total Pembayaran</div>
+                    <div class="total-amount">Rp <span id="bottomTotalAmount">100.000</span></div>
+                </div>
+            </div>
+            <button class="btn btn-orange" onclick="goToScreen(4)">Lanjut Pembayaran</button>
+        </div>
+    </div>
+
+    <!-- ================= SCREEN 4: PAYMENT GATEWAY (SEDERHANA) ================= -->
+    <div id="screen-4" class="screen">
+        <div class="page-header"><span class="back-btn" onclick="goToScreen(3)">&#8592;</span><h2>Metode Pembayaran</h2></div>
+        
+        <div class="payment-gateway-header">
+            <h2>Total Tagihan</h2>
+            <div class="total">Rp <span id="gatewayTotalAmount">100.000</span></div>
+        </div>
+
+        <div class="payment-methods-list">
+            <div class="payment-option selected">
+                <div class="payment-icon" style="background:#fef08a; color:#854d0e;">BANK</div>
+                <div class="payment-details">
+                    <h4>Transfer Bank Manual (BSI)</h4>
+                    <p>Konfirmasi otomatis via WhatsApp</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-bar">
+            <button class="btn btn-orange" onclick="goToScreen(5)">Lihat Instruksi Transfer</button>
+        </div>
+    </div>
+
+    <!-- ================= SCREEN 5: INSTRUKSI MANUAL ================= -->
+    <div id="screen-5" class="screen">
+        <div class="page-header"><span class="back-btn" onclick="goToScreen(4)">&#8592;</span><h2>Instruksi Pembayaran</h2></div>
+        
+        <div class="va-banner">
+            <div class="title">Segera selesaikan pembayaran Anda</div>
+            <div class="datetime">Transfer Sesuai Nominal</div>
+        </div>
+
+        <div class="va-main-card">
+            <div class="va-header">
+                <h3>Transfer Bank BSI</h3>
+                <div class="va-logo" style="color: #00a39a; font-weight: bold;">BSI</div>
+            </div>
+
+            <div class="va-number-box">
+                <p>Nomor Rekening Panitia</p>
+                <!-- NOMOR REKENING DIPERBARUI -->
+                <h2>7385 7021 29</h2>
+                <!-- NAMA REKENING DIPERBARUI -->
+                <p style="margin-top: 5px; font-size: 13px; font-weight: 600; color: var(--text-dark);">a.n. BKM Mesjid Jami Meulayo</p>
+                <button class="btn-copy" onclick="salinRekening()">Salin Nomor Rekening</button>
+            </div>
+
+            <div class="total-donation-display">
+                <p>Total yang harus ditransfer</p>
+                <h2>Rp <span id="vaTotalAmount">100.000</span></h2>
+            </div>
+
+            <details open>
+                <summary>Cara Pembayaran & Konfirmasi</summary>
+                <div class="details-content">
+                    <ol>
+                        <li>Buka aplikasi M-Banking Anda (BSI Mobile / Bank lain).</li>
+                        <li>Pilih menu Transfer ke Bank BSI.</li>
+                        <li>Masukkan Nomor Rekening: <strong>7385702129</strong>.</li>
+                        <li>Masukkan nominal persis sebesar: <strong>Rp <span id="vaInstruksiAmount">100.000</span></strong>.</li>
+                        <li>Selesaikan transaksi dan <strong>simpan bukti transfer</strong>.</li>
+                        <li>Klik tombol hijau di bawah ini untuk konfirmasi ke Admin via WhatsApp.</li>
+                    </ol>
+                </div>
+            </details>
+        </div>
+
+        <!-- TOMBOL KONFIRMASI WHATSAPP -->
+        <div style="padding: 0 20px;">
+            <button class="btn-wa" onclick="konfirmasiWA()">
+                <span style="font-size: 20px;">&#128172;</span> Konfirmasi via WhatsApp
+            </button>
+        </div>
+
+        <div class="save-card">
+            <h3>Simpan Program Ini</h3>
+            <div class="heart-icon-bg"><span>&#10084;</span></div>
+            <p>Favoritkan program ini agar Anda dapat mudah menemukannya kembali di menu Akun untuk donasi rutin.</p>
+            <button class="btn-save-fav"><span>&#9734;</span> Simpan ke Favorit</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // STATE APLIKASI
+    let currentAmount = 100000;
+    let namaDonatur = "";
+
+    // FUNGSI NAVIGASI
+    function goToScreen(screenNumber) {
+        // Validasi di Screen 3 sebelum lanjut ke Screen 4
+        if (screenNumber === 4) {
+            namaDonatur = document.getElementById('inputNama').value;
+            let waDonatur = document.getElementById('inputWA').value;
+            
+            if (namaDonatur.trim() === "") {
+                alert("Mohon isi Nama Lengkap Anda terlebih dahulu.");
+                return;
+            }
+            if (waDonatur.trim() === "") {
+                alert("Mohon isi Nomor WhatsApp Anda terlebih dahulu.");
+                return;
+            }
+        }
+
+        document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+        document.getElementById('screen-' + screenNumber).classList.add('active');
+        document.querySelector('.app-container').scrollTop = 0;
+        
+        if(screenNumber === 3) updateUIAmounts();
+        if(screenNumber === 4) document.getElementById('gatewayTotalAmount').innerText = formatRupiah(currentAmount);
+        if(screenNumber === 5) updateVAUI();
+    }
+
+    // FORMAT RUPIAH
+    function formatRupiah(angka) {
+        return angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    // SCREEN 2: PILIH NOMINAL
+    function selectAmount(amount) {
+        currentAmount = amount;
+        document.getElementById('customAmountInput').value = amount;
+        document.getElementById('btnLanjut').classList.remove('btn-disabled');
+        setTimeout(() => { goToScreen(3); }, 200);
+    }
+
+    function handleCustomInput(val) {
+        const btn = document.getElementById('btnLanjut');
+        if (val && parseInt(val) > 0) {
+            currentAmount = parseInt(val);
+            btn.classList.remove('btn-disabled');
+        } else {
+            btn.classList.add('btn-disabled');
+        }
+    }
+
+    // SCREEN 3: CHECKOUT
+    function updateCheckoutAmount(amount, element) {
+        currentAmount = amount;
+        document.querySelectorAll('.quick-btn').forEach(btn => btn.classList.remove('active'));
+        element.classList.add('active');
+        updateUIAmounts();
+    }
+
+    function updateUIAmounts() {
+        document.getElementById('displayAmount').innerText = formatRupiah(currentAmount);
+        document.getElementById('bottomTotalAmount').innerText = formatRupiah(currentAmount);
+    }
+
+    // SCREEN 5: UPDATE UI
+    function updateVAUI() {
+        let formattedAmount = formatRupiah(currentAmount);
+        document.getElementById('vaTotalAmount').innerText = formattedAmount;
+        document.getElementById('vaInstruksiAmount').innerText = formattedAmount;
+    }
+
+    // FUNGSI SALIN REKENING
+    function salinRekening() {
+        // REKENING BSI DIPERBARUI
+        let rekening = "7385702129"; 
+        navigator.clipboard.writeText(rekening).then(() => {
+            alert("Nomor Rekening berhasil disalin: " + rekening);
+        }).catch(err => {
+            alert("Gagal menyalin. Silakan salin manual: " + rekening);
+        });
+    }
+
+    // FUNGSI KONFIRMASI WHATSAPP
+    function konfirmasiWA() {
+        // ========================================================
+        // NOMOR WHATSAPP ADMIN DIPERBARUI (085206648762 -> 6285206648762)
+        // ========================================================
+        let noAdmin = "6285206648762"; 
+        
+        let pesan = `Halo Admin BKM Mesjid Jami Meulayo,%0A%0ASaya ingin mengkonfirmasi donasi:%0A👤 Nama: *${namaDonatur}*%0A💵 Nominal: *Rp ${formatRupiah(currentAmount)}*%0A🏦 Metode: Transfer Bank BSI%0A%0ABerikut saya lampirkan bukti transfernya. Mohon segera diverifikasi. Terima kasih.`;
+        
+        let linkWA = `https://wa.me/${noAdmin}?text=${pesan}`;
+        window.open(linkWA, '_blank');
+    }
+
+    // Inisialisasi
+    document.addEventListener("DOMContentLoaded", () => {
+        updateUIAmounts();
+    });
+</script>
+
+</body>
+</html>
